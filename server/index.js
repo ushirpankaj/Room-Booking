@@ -3,6 +3,10 @@ import dotenv from 'dotenv'
 import mongoose from 'mongoose'
 const app = express()
 dotenv.config()
+import authRoutes from './routes/authRoutes.js'
+import hotelRoutes from './routes/hotelRoutes.js'
+import roomRoutes from './routes/roomRoutes.js'
+import userRoutes from './routes/userRoutes.js'
 
 const connectDB = async () => {
     try {
@@ -12,6 +16,11 @@ const connectDB = async () => {
         throw new Error('Error during database connection : ', error)
     }
 }
+
+app.use('/api/auth', authRoutes)
+app.use('/api/hotel', hotelRoutes)
+app.use('/api/room', roomRoutes)
+app.use('/api/user', userRoutes)
 
 app.listen(process.env.PORT, () => {
     connectDB()
