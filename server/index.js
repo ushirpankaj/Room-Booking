@@ -7,6 +7,7 @@ import authRoutes from './routes/authRoutes.js'
 import hotelRoutes from './routes/hotelRoutes.js'
 import roomRoutes from './routes/roomRoutes.js'
 import userRoutes from './routes/userRoutes.js'
+import errorMiddleware from './middlewares/errorMiddleware.js'
 
 const connectDB = async () => {
     try {
@@ -17,10 +18,14 @@ const connectDB = async () => {
     }
 }
 
+app.use(express.json())
+
 app.use('/api/auth', authRoutes)
 app.use('/api/hotel', hotelRoutes)
 app.use('/api/room', roomRoutes)
 app.use('/api/user', userRoutes)
+
+app.use(errorMiddleware)
 
 app.listen(process.env.PORT, () => {
     connectDB()
