@@ -1,11 +1,11 @@
 import Hotel from '../models/Hotel.js'
-import { sendSuccessResponse } from '../utils/response.js'
+import { createError, sendSuccessResponse } from '../utils/response.js'
 
 const createHotel = async (req, res, next) => {
     try {
         const newHotel = new Hotel(req.body)
         const savedHotel = await newHotel.save()
-        sendSuccessResponse(res, 'Hotel saved successfully', savedHotel)
+        sendSuccessResponse(res, 'Hotel saved successfully', savedHotel, 201)
     } catch (error) {
         next(error)
     }
@@ -15,9 +15,7 @@ const updateHotel = async (req, res, next) => {
     try {
         const hotel = await Hotel.findById(req.params.id)
         if (!hotel) {
-            const error = new Error('Hotel not found')
-            error.status = 404
-            throw error
+            throw createError('Hotel not found', 404)
         }
 
         const updatedHotel = await Hotel.findByIdAndUpdate(
@@ -35,9 +33,7 @@ const deleteHotel = async (req, res, next) => {
     try {
         const hotel = await Hotel.findById(req.params.id)
         if (!hotel) {
-            const error = new Error('Hotel not found')
-            error.status = 404
-            throw error
+            throw createError('Hotel not found', 404)
         }
 
         await Hotel.findByIdAndDelete(req.params.id)
@@ -51,9 +47,7 @@ const getHotel = async (req, res, next) => {
     try {
         const hotel = await Hotel.findById(req.params.id)
         if (!hotel) {
-            const error = new Error('Hotel not found')
-            error.status = 404
-            throw error
+            throw createError('Hotel not found', 404)
         }
         sendSuccessResponse(res, 'Get hotel data successfully', hotel)
     } catch (error) {

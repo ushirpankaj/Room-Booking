@@ -11,4 +11,10 @@ const sendSuccessResponse = (
     })
 }
 
-export { sendSuccessResponse }
+const createError = (errorMessage, errorStatusCode) => {
+    const error = new Error(errorMessage)
+    error.status = errorStatusCode
+    return error
+}
+
+export { sendSuccessResponse, createError }
