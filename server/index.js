@@ -9,6 +9,7 @@ import roomRoutes from './routes/roomRoutes.js'
 import userRoutes from './routes/userRoutes.js'
 import errorMiddleware from './middlewares/errorMiddleware.js'
 import cookieParser from 'cookie-parser'
+import { verifyToken } from './middlewares/authMiddleware.js'
 
 const connectDB = async () => {
     try {
@@ -23,6 +24,7 @@ app.use(cookieParser())
 app.use(express.json())
 
 app.use('/api/auth', authRoutes)
+// app.use(verifyToken)
 app.use('/api/hotel', hotelRoutes)
 app.use('/api/room', roomRoutes)
 app.use('/api/user', userRoutes)
