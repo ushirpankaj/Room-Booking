@@ -23,7 +23,6 @@ export const verifyUser = (req, res, next) => {
 
 export const verifyAdmin = (req, res, next) => {
     verifyToken(req, res, () => {
-        console.log(req.user)
         if (req.user.isAdmin) next()
         else throw createError('You are not authorized!', 403)
     })
